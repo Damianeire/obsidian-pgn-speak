@@ -1,0 +1,10 @@
+{
+	"id": "pgn-speak",
+	"name": "PGN Speak",
+	"version": "0.1.0",
+	"minAppVersion": "1.7.2",
+	"description": "Read chess games aloud from pgn code blocks, move by move, for blindfold practice.",
+	"author": "Damian Evans",
+	"authorUrl": "https://damianevans.net",
+	"isDesktopOnly": false
+}

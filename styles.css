@@ -1,0 +1,162 @@
+.pgn-speak-block {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	padding: var(--size-4-3);
+	color: var(--text-normal);
+}
+
+.pgn-speak-hidden {
+	display: none !important;
+}
+
+.pgn-speak-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-bottom: var(--size-4-2);
+}
+
+.pgn-speak-title {
+	font-weight: var(--font-semibold);
+	flex: 1 1 auto;
+}
+
+/* On a phone the toggles go onto a second row rather than off the edge. */
+.pgn-speak-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+.pgn-speak-block button.pgn-speak-button {
+	padding: var(--size-4-1) var(--size-4-2);
+	min-width: 2.5em;
+}
+
+.pgn-speak-block button.pgn-speak-toggle {
+	font-size: var(--font-ui-smaller);
+	padding: var(--size-2-1) var(--size-4-2);
+	height: auto;
+	box-shadow: none;
+	background-color: transparent;
+	border: 1px solid var(--background-modifier-border);
+	color: var(--text-muted);
+}
+
+.pgn-speak-block button.pgn-speak-toggle:first-of-type {
+	margin-left: auto;
+}
+
+.pgn-speak-block button.pgn-speak-toggle.is-active {
+	background-color: var(--interactive-accent);
+	border-color: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.pgn-speak-position,
+.pgn-speak-message {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+	margin-top: var(--size-4-2);
+}
+
+.pgn-speak-message.pgn-speak-error,
+.pgn-speak-error {
+	color: var(--text-error);
+}
+
+.pgn-speak-caption {
+	font-size: var(--font-ui-medium);
+	min-height: 1.5em;
+	margin-top: var(--size-4-1);
+}
+
+.pgn-speak-view {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-4-4);
+	align-items: flex-start;
+	margin-top: var(--size-4-2);
+}
+
+/* The board, drawn by board.ts as 64 .sq cells. */
+.pgn-speak-board {
+	--pgn-speak-light: #eeeed2;
+	--pgn-speak-dark: #8ca2ad;
+	--pgn-speak-last: rgba(255, 213, 0, 0.35);
+	display: grid;
+	/* Rows too, or rows without pieces come out shorter. */
+	grid-template-columns: repeat(8, 1fr);
+	grid-template-rows: repeat(8, 1fr);
+	width: min(100%, 320px);
+	aspect-ratio: 1;
+	border-radius: var(--radius-s);
+	overflow: hidden;
+}
+
+.pgn-speak-board .sq {
+	min-width: 0;
+	min-height: 0;
+	display: grid;
+	place-items: center;
+	position: relative;
+}
+
+.pgn-speak-board .sq.light {
+	background: var(--pgn-speak-light);
+}
+
+.pgn-speak-board .sq.dark {
+	background: var(--pgn-speak-dark);
+}
+
+.pgn-speak-board .sq.last::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--pgn-speak-last);
+}
+
+.pgn-speak-board .piece {
+	position: relative;
+	z-index: 1;
+	width: 90%;
+	height: 90%;
+	pointer-events: none;
+}
+
+.pgn-speak-moves {
+	flex: 1 1 14em;
+	margin: 0;
+	padding-left: 2.5em;
+	columns: 2 10em;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-small);
+}
+
+.pgn-speak-moves li {
+	color: var(--text-muted);
+	break-inside: avoid;
+}
+
+.pgn-speak-move {
+	padding: 0 3px;
+	border-radius: var(--radius-s);
+	color: var(--text-normal);
+	cursor: pointer;
+}
+
+.pgn-speak-move:hover {
+	background: var(--background-modifier-hover);
+}
+
+.pgn-speak-move.is-current {
+	background: var(--interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.pgn-speak-move.is-flagged {
+	text-decoration: underline dotted;
+}
