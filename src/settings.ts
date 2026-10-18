@@ -1,4 +1,4 @@
-import { App, PluginSettingTab, Setting } from "obsidian";
+import { App, PluginSettingTab, Setting, debounce } from "obsidian";
 import type PgnSpeakPlugin from "./main.ts";
 import { DEFAULT_SCRIPT_SETTINGS, type AnnotationLevel, type ScriptSettings } from "./core/script.ts";
 import type { LetterStyle, PawnStyle } from "./core/speech.ts";
@@ -12,6 +12,7 @@ export interface PgnSpeakSettings extends ScriptSettings {
 	showMoves: boolean; // shown by default in every block; each block has its own button too
 	showBoard: boolean;
 	flipBoard: boolean;
+	warnedPgnClash: boolean; // not a setting: the "another plugin shows pgn blocks" notice was shown once
 }
 
 export const DEFAULT_SETTINGS: PgnSpeakSettings = {
@@ -22,6 +23,7 @@ export const DEFAULT_SETTINGS: PgnSpeakSettings = {
 	showMoves: false,
 	showBoard: false,
 	flipBoard: false,
+	warnedPgnClash: false,
 };
 
 /** Only keep known keys whose type matches the default. */
@@ -139,10 +141,12 @@ export class PgnSpeakSettingTab extends PluginSettingTab {
 	private slider(name: string, key: "pauseBetweenMovesMs" | "pauseAfterColourMs" | "rate", min: number, max: number, step: number, format: (v: number) => string) {
 		const s = this.plugin.settings;
 		const setting = new Setting(this.containerEl).setName(name).setDesc(format(s[key]));
+		// Save once the slider stops moving: each save rebuilds a playing game from its current move.
+		const save = debounce((v: number) => void this.save(() => (s[key] = v)), 400, true);
 		setting.addSlider((sl) =>
 			sl.setLimits(min, max, step).setValue(s[key]).onChange((v) => {
 				setting.setDesc(format(v));
-				void this.save(() => (s[key] = v));
+				save(v);
 			}),
 		);
 	}

@@ -180,6 +180,8 @@ export class PgnBlock extends MarkdownRenderChild {
 
 	private rebuild(atPly: number) {
 		if (!this.game) return;
+		// Stop reading the old cues: the player only gets the new ones when the block is next used.
+		this.pause();
 		this.cues = buildScript(this.game, this.host.settings());
 		this.scriptKey = this.currentScriptKey();
 		this.loaded = false;

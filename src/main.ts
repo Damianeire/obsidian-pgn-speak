@@ -32,7 +32,12 @@ export default class PgnSpeakPlugin extends Plugin {
 		try {
 			this.registerMarkdownCodeBlockProcessor("pgn", processor);
 		} catch {
-			new Notice("PGN Speak: another plugin already shows pgn blocks. Use ```pgn-speak blocks to hear games, or turn the other plugin off.");
+			// Say so once, not at every start.
+			if (!this.settings.warnedPgnClash) {
+				this.settings.warnedPgnClash = true;
+				void this.saveData(this.settings);
+				new Notice("PGN Speak: another plugin already shows pgn blocks. Use ```pgn-speak blocks to hear games, or turn the other plugin off.");
+			}
 		}
 
 		const commands: [BlockAction, string, string][] = [
