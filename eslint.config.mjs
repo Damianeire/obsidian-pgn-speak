@@ -19,4 +19,10 @@ export default defineConfig([
 			}],
 		},
 	},
+	{
+		// Copied unchanged from the pgn-speak web app by `npm run sync-core`. That app has
+		// no Obsidian createDiv/createEl helpers, so it builds the board with plain DOM calls.
+		files: ["src/shared/board.ts"],
+		rules: { "obsidianmd/prefer-create-el": "off" },
+	},
 ]);
