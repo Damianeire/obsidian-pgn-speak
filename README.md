@@ -37,11 +37,11 @@ Obsidian on iPhone and iPad uses the system speech engine. On Android, Obsidian 
 
 ## Development
 
-The shared code in `src/core/` and `src/shared/`, and `tests/core.test.ts`, are copies from the pgn-speak repo. Change them there, then copy them across:
+The shared code in `src/core/` and `src/shared/`, and `tests/core.test.ts`, are copies from the pgn-speak repo. Change them there, then copy them across. The one exception is `src/shared/player.ts`, which is kept separately: the plugin uses browser speech only, while the web app's player uses Kokoro voices. Edit it here, and neither script touches it.
 
 ```bash
-npm run sync-core     # copy from ../pgn-speak
-npm run check-core    # fail if the copies differ
+npm run sync-core     # copy from ../pgn-speak (all shared files except player.ts)
+npm run check-core    # fail if any of those copies differ
 ```
 
 ```bash
