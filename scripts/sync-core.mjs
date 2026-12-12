@@ -4,13 +4,16 @@
 import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Source in pgn-speak → copy here. The core has no DOM; player and board only need speechSynthesis and document.
+// Source in pgn-speak → copy here. The core has no DOM; board only needs document.
+// src/shared/player.ts is not synced: it is a deliberate fork. The plugin speaks with the
+// browser's speechSynthesis only, while the web app's player uses the Kokoro Speaker
+// interface and imports ./speakers.ts, which the plugin does not have. Copying it in
+// would break the build, so change the plugin's player.ts here directly.
 const FILES = [
 	["src/core/pgn.ts", "src/core/pgn.ts"],
 	["src/core/game.ts", "src/core/game.ts"],
 	["src/core/speech.ts", "src/core/speech.ts"],
 	["src/core/script.ts", "src/core/script.ts"],
-	["src/web/player.ts", "src/shared/player.ts"],
 	["src/web/board.ts", "src/shared/board.ts"],
 	["src/web/pieces.ts", "src/shared/pieces.ts"],
 	["src/web/samples.ts", "src/shared/samples.ts"],
